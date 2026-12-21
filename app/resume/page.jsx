@@ -1,3 +1,4 @@
+import HowIWork from "@/components/HowIWork";
 import {
   education,
   experience,
@@ -90,6 +91,8 @@ const Resume = () => {
           ))}
         </div>
       </section>
+
+      <HowIWork />
 
       <section className="mt-8" aria-labelledby="education-heading">
         <h2

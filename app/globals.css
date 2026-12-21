@@ -11,6 +11,10 @@
   body {
     @apply bg-primary font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(42rem 24rem at 0% -10%, rgba(213, 226, 255, 0.16), transparent 60%),
+      radial-gradient(36rem 22rem at 100% 0%, rgba(92, 128, 196, 0.14), transparent 55%),
+      radial-gradient(28rem 18rem at 70% 100%, rgba(213, 226, 255, 0.06), transparent 50%);
   }
 
   ::selection {

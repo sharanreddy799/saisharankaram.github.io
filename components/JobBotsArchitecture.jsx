@@ -1,148 +1,173 @@
-function Box({ x, y, width, height, title, subtitle, accent = false }) {
-  const titleY = subtitle ? y + height / 2 - 9 : y + height / 2;
+"use client";
+
+import { useState } from "react";
+
+const nodes = [
+  {
+    id: "jobops",
+    title: "JobOps",
+    subtitle: "SAGA coordinator",
+    group: "coordinator",
+    role: "Coordinates the flow. JobOps sequences the long-lived agents, deduplicates shared work, and records the outcome of each step.",
+  },
+  {
+    id: "early",
+    title: "EarlySignal",
+    subtitle: "Long-lived agent",
+    group: "agents",
+    role: "Long-lived agent. Watches sources early and hands matches to JobOps.",
+  },
+  {
+    id: "careers",
+    title: "CareersMapper",
+    subtitle: "Long-lived agent",
+    group: "agents",
+    role: "Long-lived agent. Maps career pages and boards the rest of the flow can read.",
+  },
+  {
+    id: "alerts",
+    title: "AlertSubscriber",
+    subtitle: "Long-lived agent",
+    group: "agents",
+    role: "Long-lived agent. Keeps alert subscriptions pointed at those career pages.",
+  },
+  {
+    id: "apply",
+    title: "ApplyEngine",
+    subtitle: "Long-lived agent",
+    group: "agents",
+    role: "Long-lived agent. Carries a matched role through the lane JobOps selects.",
+  },
+  {
+    id: "yaml",
+    title: "Declarative YAML configs",
+    subtitle: "Source of truth",
+    group: "config",
+    role: "Declarative YAML configs are the source of truth for every agent in the flow.",
+  },
+  {
+    id: "gmail",
+    title: "Gmail",
+    subtitle: "MCP connector",
+    group: "mcp",
+    role: "MCP connector. Gives the agents a mailbox channel without hard-coding a provider.",
+  },
+  {
+    id: "notion",
+    title: "Notion",
+    subtitle: "MCP connector",
+    group: "mcp",
+    role: "MCP connector. Shared workspace where JobOps can record what the flow did.",
+  },
+  {
+    id: "github",
+    title: "GitHub",
+    subtitle: "MCP connector",
+    group: "mcp",
+    role: "MCP connector. The repository that holds the YAML configs the agents read.",
+  },
+  {
+    id: "calendar",
+    title: "Google Calendar",
+    subtitle: "MCP connector",
+    group: "mcp",
+    role: "MCP connector. Calendar the agents can check from the same flow.",
+  },
+  {
+    id: "models",
+    title: "Model-agnostic",
+    subtitle: "Grok · Claude · Codex · Gemini",
+    group: "models",
+    role: "The same orchestration runs across Grok, Claude, Codex, and Gemini.",
+  },
+];
+
+function FlowArrow({ hot }) {
   return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        rx="10"
-        fill="#1c2030"
-        stroke={accent ? "#d5e2ff" : "#9aa3b8"}
-        strokeWidth={accent ? 1.6 : 1}
-      />
-      <text
-        x={x + width / 2}
-        y={titleY}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fill="#f4f2ec"
-        fontSize={subtitle ? 15 : 14}
-        fontWeight="600"
-      >
-        {title}
-      </text>
-      {subtitle ? (
-        <text
-          x={x + width / 2}
-          y={y + height / 2 + 11}
-          textAnchor="middle"
-          dominantBaseline="central"
-          fill="#c7cbd6"
-          fontSize="11.5"
-        >
-          {subtitle}
-        </text>
-      ) : null}
-    </g>
+    <svg
+      viewBox="0 0 24 18"
+      className={`mx-auto h-4 w-6 ${hot ? "text-accent" : "text-mist/50"}`}
+      aria-hidden="true"
+    >
+      <path d="M12 1 v10" stroke="currentColor" strokeWidth="1.6" fill="none" />
+      <path d="M6.5 9.5 L12 16 L17.5 9.5 Z" fill="currentColor" />
+    </svg>
   );
 }
 
-function Arrow({ x, y1, y2 }) {
+function NodeButton({ node, active, onSelect }) {
+  const selected = active === node.id;
   return (
-    <line
-      x1={x}
-      y1={y1}
-      x2={x}
-      y2={y2}
-      stroke="#d5e2ff"
-      strokeWidth="1.5"
-      markerEnd="url(#jobbots-arrow)"
-    />
+    <button
+      type="button"
+      aria-pressed={selected}
+      onMouseEnter={() => onSelect(node.id)}
+      onFocus={() => onSelect(node.id)}
+      onClick={() => onSelect(node.id)}
+      className={`min-h-11 w-full min-w-0 rounded-xl border px-2 py-2 text-center transition duration-200 ${
+        selected
+          ? "border-accent bg-[#243044] text-ink shadow-[0_0_24px_rgba(213,226,255,0.28)]"
+          : "border-[#5c6578] bg-[#1c2030] text-ink hover:border-accent/70"
+      }`}
+    >
+      <span className="block text-sm font-semibold leading-tight">{node.title}</span>
+      <span className="mt-0.5 block text-[11px] leading-tight text-mist">
+        {node.subtitle}
+      </span>
+    </button>
   );
 }
 
 const JobBotsArchitecture = () => {
-  const mid = 170;
+  const [active, setActive] = useState("jobops");
+  const selected = nodes.find((node) => node.id === active) ?? nodes[0];
+  const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+  const stageHot = (group) => selected.group === group;
+
   return (
     <figure className="w-full min-w-0">
-      <svg
-        viewBox="0 0 340 528"
-        role="img"
-        aria-labelledby="jobbots-arch-title jobbots-arch-desc"
-        className="h-auto w-full"
-        style={{
-          fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
-        }}
-      >
-        <title id="jobbots-arch-title">JobBots architecture</title>
-        <desc id="jobbots-arch-desc">
-          JobOps, a SAGA coordinator, directs the long-lived agents
-          EarlySignal, CareersMapper, AlertSubscriber, and ApplyEngine. Those
-          agents use declarative YAML configs and MCP connectors for Gmail,
-          Notion, GitHub, and Google Calendar. The system is model-agnostic
-          across Grok, Claude, Codex, and Gemini.
-        </desc>
-        <defs>
-          <marker
-            id="jobbots-arrow"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto"
-          >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#d5e2ff" />
-          </marker>
-        </defs>
-
-        <Box
-          x={46}
-          y={4}
-          width={248}
-          height={62}
-          title="JobOps"
-          subtitle="SAGA coordinator"
-          accent
-        />
-        <Arrow x={mid} y1={66} y2={84} />
-
-        <Box x={8} y={90} width={156} height={46} title="EarlySignal" />
-        <Box x={176} y={90} width={156} height={46} title="CareersMapper" />
-        <Box x={8} y={144} width={156} height={46} title="AlertSubscriber" />
-        <Box x={176} y={144} width={156} height={46} title="ApplyEngine" />
-        <Arrow x={mid} y1={190} y2={208} />
-
-        <Box
-          x={8}
-          y={214}
-          width={324}
-          height={62}
-          title="Declarative YAML configs"
-          subtitle="Source of truth for each agent"
-        />
-        <Arrow x={mid} y1={276} y2={294} />
-
-        <text
-          x={mid}
-          y={312}
-          textAnchor="middle"
-          fill="#c7cbd6"
-          fontSize="11"
-          fontFamily="var(--font-mono), ui-monospace, monospace"
-        >
-          MCP connectors
-        </text>
-        <Box x={8} y={324} width={156} height={40} title="Gmail" />
-        <Box x={176} y={324} width={156} height={40} title="Notion" />
-        <Box x={8} y={372} width={156} height={40} title="GitHub" />
-        <Box x={176} y={372} width={156} height={40} title="Google Calendar" />
-
-        <Box
-          x={8}
-          y={432}
-          width={324}
-          height={64}
-          title="Model-agnostic"
-          subtitle="Grok · Claude · Codex · Gemini"
-          accent
-        />
-      </svg>
-      <figcaption className="mt-3 text-center font-mono text-[11px] leading-relaxed text-mist">
-        JobOps → long-lived agents → YAML configs and MCP connectors
+      <figcaption className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+        Select a node
       </figcaption>
+      <div className="flex flex-col gap-1.5">
+        <NodeButton node={byId.jobops} active={active} onSelect={setActive} />
+        <FlowArrow hot={stageHot("agents") || stageHot("coordinator")} />
+        <div className="grid grid-cols-2 gap-2">
+          {["early", "careers", "alerts", "apply"].map((id) => (
+            <NodeButton
+              key={id}
+              node={byId[id]}
+              active={active}
+              onSelect={setActive}
+            />
+          ))}
+        </div>
+        <FlowArrow hot={stageHot("config") || stageHot("agents")} />
+        <NodeButton node={byId.yaml} active={active} onSelect={setActive} />
+        <FlowArrow hot={stageHot("mcp") || stageHot("config")} />
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+          MCP connectors
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {["gmail", "notion", "github", "calendar"].map((id) => (
+            <NodeButton
+              key={id}
+              node={byId[id]}
+              active={active}
+              onSelect={setActive}
+            />
+          ))}
+        </div>
+        <FlowArrow hot={stageHot("models") || stageHot("mcp")} />
+        <NodeButton node={byId.models} active={active} onSelect={setActive} />
+      </div>
+      <p
+        className="mt-3 min-h-[5.5rem] rounded-xl border border-white/10 bg-[#141820] px-3 py-3 text-sm leading-relaxed text-ink"
+        aria-live="polite"
+      >
+        <span className="font-semibold">{selected.title}. </span>
+        {selected.role}
+      </p>
     </figure>
   );
 };

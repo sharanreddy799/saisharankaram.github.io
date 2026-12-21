@@ -36,7 +36,7 @@ const Projects = () => {
         </p>
       </header>
 
-      <article className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-surface">
+      <article className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-surface transition duration-200 hover:border-accent/40">
         <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-center">
           <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
@@ -73,7 +73,7 @@ const Projects = () => {
         {rest.map((project) => (
           <li
             key={project.num}
-            className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-surface p-5"
+            className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
               {project.num} · {project.kicker}
