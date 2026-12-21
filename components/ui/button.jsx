@@ -5,19 +5,19 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-semibold ring-offset-white transition-colors",
+  "inline-flex items-center justify-center rounded-full text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
         default: "bg-accent text-primary hover:bg-accent-hover",
-        primary: "bg-primary test-white",
+        primary: "bg-accent text-primary hover:bg-accent-hover",
         outline:
-          "border border-accent bg-transparent text-accent hover:bg-accent hover:text-primary",
+          "border border-white/20 bg-transparent text-ink hover:border-white/50",
       },
       size: {
-        default: "h-[44px] px-6",
-        md: "h-[48px] px-6",
-        lg: "h-[56px] px-8 text-sm uppercase tracking-[2px]",
+        default: "h-11 px-5",
+        md: "h-11 px-5",
+        lg: "h-12 px-6",
         icon: "h-10 w-10",
       },
     },

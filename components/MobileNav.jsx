@@ -1,71 +1,66 @@
 "use client";
 
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { CiMenuFries } from "react-icons/ci";
 import { useState } from "react";
 
 const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
+  { name: "Home", path: "/" },
+  { name: "Resume", path: "/resume" },
+  { name: "Projects", path: "/projects" },
+  { name: "Contact", path: "/contact" },
 ];
 
 const MobileNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  const toggleSidebar = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const closeSidebar = () => {
-    setIsOpen(false);
-  };
-
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <button
-          className="flex justify-center items-center"
-          onClick={toggleSidebar}
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-ink"
+          aria-label="Open menu"
         >
-          <CiMenuFries className="text-[32px] text-accent" />
+          <span className="flex flex-col gap-1.5" aria-hidden="true">
+            <span className="block h-px w-4 bg-ink" />
+            <span className="block h-px w-4 bg-ink" />
+            <span className="block h-px w-4 bg-ink" />
+          </span>
         </button>
       </SheetTrigger>
-      <SheetContent className="flex flex-col">
-        <div className="mt-32 mb-40 text-center text-2xl">
-          <Link href={"/"} onClick={closeSidebar}>
-            <h1 className="text-3xl font-semibold">
-              Sharan <span className="text-accent text-xl">&lt; /.&gt;</span>
-            </h1>
-          </Link>
-        </div>
-        <nav className="flex flex-col justify-center items-center gap-8">
-          {links.map((link, index) => {
+      <SheetContent className="w-full max-w-xs border-l border-white/10 bg-primary text-ink">
+        <SheetTitle className="sr-only">Site menu</SheetTitle>
+        <SheetDescription className="sr-only">
+          Pages on this portfolio.
+        </SheetDescription>
+        <Link
+          href="/"
+          onClick={() => setIsOpen(false)}
+          className="mt-20 block pr-8 font-serif text-2xl text-ink"
+        >
+          Sai Sharan Karam
+        </Link>
+        <nav className="mt-10 flex flex-col gap-2">
+          {links.map((link) => {
+            const active = link.path === pathname;
             return (
               <Link
                 href={link.path}
-                key={index}
-                onClick={closeSidebar}
-                className={`${
-                  link.path === pathname &&
-                  "text-accent border-b-2 border-accent"
-                } text-xl capitalize hover:text-accent transition-all`}
+                key={link.path}
+                onClick={() => setIsOpen(false)}
+                className={`rounded-lg px-2 py-3 text-lg ${
+                  active ? "text-accent" : "text-ink"
+                }`}
+                aria-current={active ? "page" : undefined}
               >
                 {link.name}
               </Link>
