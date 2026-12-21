@@ -11,6 +11,7 @@ import {
   FaNetworkWired,
   FaRoute,
   FaProjectDiagram,
+  FaGithub,
 } from "react-icons/fa";
 import {
   SiJupyter,
@@ -34,6 +35,15 @@ import {
 const projects = [
   {
     nums: "01",
+    category: "Gen AI",
+    title: "JobBots — Multi-Agent Orchestration",
+    link: "https://github.com/sharanreddy799/JobBots",
+    description:
+      "A microservice-style multi-agent system. JobOps, a SAGA-pattern coordinator, orchestrates long-lived agents including EarlySignal, CareersMapper, AlertSubscriber, and ApplyEngine. Declarative YAML configs, locked operational rules, and schedules (shared_config.yaml, LOCKED_RULES.yaml, config/SCHEDULES.yaml, and per-bot specs under bots/) keep the Git repository as the source of truth. The agents are model-agnostic across Grok, Claude, Codex, and Gemini via AGENT_GUIDE.md, with MCP connectors for Gmail, Notion, GitHub, and Google Calendar, shared-state deduplication, and latency-first polling pipelines.",
+    stack: ["GitHub", "Orchestration", "Agents"],
+  },
+  {
+    nums: "02",
     categoty: "AI",
     title: "CelebLikeMe",
     link: "https://github.com/sharanreddy799/CelebLikeMe",
@@ -52,7 +62,7 @@ const projects = [
     ],
   },
   {
-    nums: "02",
+    nums: "03",
     category: "Web Application",
     title: "Learning Management System (LMS)",
     link: "https://github.com/sharanreddy799/Online-Learning-Management",
@@ -72,7 +82,7 @@ const projects = [
     ],
   },
   {
-    nums: "03",
+    nums: "04",
     category: "Personal Portfolio",
     title: "Sharan.io",
     link: "https://github.com/sharanreddy799/saisharankaram.github.io",
@@ -104,6 +114,9 @@ const techIcons = {
   "React Router": <FaRoute title="React Router" />, // Suitable icon for React Router
   "Spring Data JPA": <FaDatabase title="Spring Data JPA" />, // Suitable icon for Spring Data JPA
   Hibernate: <SiHibernate title="Hibernate" />, // Suitable icon for Hibernate
+  GitHub: <FaGithub title="GitHub" />,
+  Orchestration: <FaProjectDiagram title="SAGA orchestration" />,
+  Agents: <FaNetworkWired title="Multi-agent system" />,
 };
 const Projects = () => {
   return (
@@ -118,9 +131,10 @@ const Projects = () => {
     <div className="container mx-auto">
       <Tabs defaultValue="01" className="flex flex-col xl:flex-row gap-[60px]">
         <TabsList className="flex flex-col w-full max-w-[300px] mx-auto xl:mx-0 gap-6">
-          <TabsTrigger value="01">CelebLikeMe</TabsTrigger>
-          <TabsTrigger value="02">Online Learning Management</TabsTrigger>
-          <TabsTrigger value="03">Personal Portfolio</TabsTrigger>
+          <TabsTrigger value="01">JobBots</TabsTrigger>
+          <TabsTrigger value="02">CelebLikeMe</TabsTrigger>
+          <TabsTrigger value="03">Online Learning Management</TabsTrigger>
+          <TabsTrigger value="04">Personal Portfolio</TabsTrigger>
         </TabsList>
         {projects.map((project) => (
           <TabsContent
