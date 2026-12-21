@@ -13,7 +13,7 @@ const jetBrains_Mono = JetBrains_Mono({
 
 export const metadata = {
   title: "Sai Sharan Karam",
-  description: "Personal Portifolio of sai sharan karam",
+  description: "Personal Portfolio of sai sharan karam",
 };
 
 export default function RootLayout({ children }) {

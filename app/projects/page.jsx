@@ -73,11 +73,11 @@ const projects = [
   },
   {
     nums: "03",
-    category: "Personal Portifolio",
+    category: "Personal Portfolio",
     title: "Sharan.io",
     link: "https://github.com/sharanreddy799/saisharankaram.github.io",
     description:
-      "A personal portifolio page, built from scratch using NextJs & TailwindCss hosted on Vercel. It was my first front end project in my learning curve of React & JavaScript",
+      "A personal portfolio page, built from scratch using NextJs & TailwindCss hosted on Vercel. It was my first front end project in my learning curve of React & JavaScript",
     stack: ["React", "NextJs", "HTML", "TailwindCss", "vercel"],
   },
 ];
@@ -118,9 +118,9 @@ const Projects = () => {
     <div className="container mx-auto">
       <Tabs defaultValue="01" className="flex flex-col xl:flex-row gap-[60px]">
         <TabsList className="flex flex-col w-full max-w-[300px] mx-auto xl:mx-0 gap-6">
-          <TabsTrigger value="01">CelebeLikeMe</TabsTrigger>
+          <TabsTrigger value="01">CelebLikeMe</TabsTrigger>
           <TabsTrigger value="02">Online Learning Management</TabsTrigger>
-          <TabsTrigger value="03">Personal Portifolio</TabsTrigger>
+          <TabsTrigger value="03">Personal Portfolio</TabsTrigger>
         </TabsList>
         {projects.map((project) => (
           <TabsContent
@@ -130,11 +130,11 @@ const Projects = () => {
           >
             <div className="flex flex-col text-center xl:text-left xl:w-[35rem] bg-[#232329] h-full  py-6 px-8 rounded-xl justify-center items-center xl:items-start gap-8  cursor-pointer">
               <h3 className="text-4xl font-bold">{project.title}</h3>
-              <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
+              <p className="max-w-[600px] text-white/80 mx-auto xl:mx-0">
                 {project.description}
               </p>
-              <Link href={project.link} className="text-blue-700">
-                link
+              <Link href={project.link} className="text-accent underline">
+                View project
               </Link>
 
               <ul className=" grid grid-cols-5 gap-[25px] pb-100px  xl:flex flex-row">

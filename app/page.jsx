@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Photo from "@/components/Photo";
 import Socials from "@/components/Socials";
 
@@ -8,17 +9,26 @@ const Home = () => {
         <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
           {/**text */}
           <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Software Development Engineer</span>
+            <span className="text-xl">Software Engineer</span>
             <h1 className="h1 mb-6">
-              Hello I'm
+              Hello, I'm
               <br /> <span className="text-accent">Sai Sharan Karam</span>
             </h1>
+            <p className="max-w-[500px] mb-4 text-white/80">
+              Mid-level Software Engineer based in Seattle, WA, open to new
+              roles and relocating. I build ML infrastructure and distributed
+              systems with Python, Java, Spring Boot, Apache Spark, Azure, and
+              Microsoft Fabric. At Auger I owned 0-to-1 delivery of the ML
+              platform and data pipelines.
+            </p>
             <p className="max-w-[500px] mb-9 text-white/80">
-              Onsite at a startup, I work as a tactical generalist: Java
-              services and API contracts; an ML platform on MLflow so scientists
-              can develop, test, train, run, and deploy models; and
-              data-processing pipelines that handle millions of records. I
-              integrate that ML platform with the pipeline infrastructure.
+              Springer ACR&apos;24:{" "}
+              <Link
+                href="https://link.springer.com/chapter/10.1007/978-3-031-56950-0_14"
+                className="text-accent underline"
+              >
+                Unified Replication Model Using Trees
+              </Link>
             </p>
             {/**Buttons and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-8">

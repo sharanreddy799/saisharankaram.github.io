@@ -15,7 +15,7 @@ const info = [
   {
     icon: <FaMapMarkedAlt />,
     title: "Address",
-    description: "Bellevue, WA",
+    description: "Seattle, WA · Open to relocating",
   },
 ];
 
@@ -72,8 +72,8 @@ const Contact = () => {
             onSubmit={handleSubmit}
           >
             <h3 className="text-4xl text-accent">Let's work together</h3>
-            <p className="text-white/60">
-              Feel free to drop in a 'Hi', I will get back to you ASAP !
+            <p className="text-white/80">
+              Feel free to drop in a hello. I will get back to you as soon as I can.
             </p>
             {/**input */}
             <div className="grid grid-col-1 md:grid-cols-2 gap-6">
@@ -145,7 +145,7 @@ const Contact = () => {
                     <div className="text-[28px]">{item.icon}</div>
                   </div>
                   <div className="flex-1">
-                    <p className="text-white/60">{item.title}</p>
+                    <p className="text-white/80">{item.title}</p>
                     <h3 className="text-xl">{item.description}</h3>
                   </div>
                 </li>

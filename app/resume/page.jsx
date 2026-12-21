@@ -14,11 +14,13 @@ const experience = {
     {
       company: "Auger Inc.",
       position: "Software Development Engineer",
-      duration: "Jan 2026 – Aug 2026",
+      duration: "May 2025 – Aug 2026",
       details2: [
         {
-          jobTitle: "Bellevue, WA · Onsite · Startup",
+          jobTitle:
+            "Seattle, WA · Contractor May–Nov 2025 · Full-time Dec 2025–Aug 2026",
           description: [
+            "Owned 0-to-1 delivery of the data and ML platform on Microsoft Fabric, using Python, Apache Spark, and Azure.",
             "Java services and APIs, including defining service contracts.",
             "An ML platform (MLflow) for scientists to develop, test, train, run, and deploy models — separate from the data platform.",
             "Integrated that ML platform into the data-pipeline infrastructure.",
@@ -30,22 +32,22 @@ const experience = {
     },
     {
       company: "Quadrant",
-      position: "Software Developer",
-      duration: "May 2025 – Jan 2026",
+      position: "Software Engineer",
+      duration: "Oct 2024 – Apr 2025",
       details2: [
         {
-          jobTitle: "Software Developer",
-          description: ["Client: Auger"],
+          jobTitle: "Software Engineer",
+          description: ["Software Engineer at Quadrant."],
         },
       ],
     },
     {
       company: "Infor",
-      position: "Software Engineer",
+      position: "Software Engineer, Associate",
       duration: "Jul 2019 – Aug 2022",
       details2: [
         {
-          jobTitle: "Software Engineer",
+          jobTitle: "Software Engineer, Associate",
           description: [
             "I led the development of critical microservices using Core Java and Spring Boot for the Infor ION OneView platform, which enhanced business process visibility and monitoring. My role involved architecting and optimizing a multi-threaded microservices architecture, leading to a 25% increase in system uptime and a 20% reduction in response times. I successfully integrated complex messaging solutions with RabbitMQ and Google Pub/Sub, increasing throughput by 30%, and played a key role in refining Agile processes, which boosted feature delivery timelines by 20%. Additionally, I mentored junior developers and enhanced the CI/CD pipeline using Jenkins and Git, streamlining deployment processes and ensuring reliable releases.",
           ],
@@ -60,7 +62,7 @@ const experience = {
         {
           jobTitle: "Software Developer",
           description: [
-            "Created a Java Spring Boot application with React Front end and Node JS APIs, designed as a Portability as a Service, whose main objective was to retrieve a COBOL object from the database, create an extracted JSON payload, and execute Trigger in the MySQl database",
+            "Created a Java Spring Boot application with a React frontend and Node.js APIs, designed as Portability as a Service. The application retrieved a COBOL object from the database, created an extracted JSON payload, and executed a trigger in the MySQL database.",
           ],
         },
       ],
@@ -99,7 +101,7 @@ const publication = {
     {
       publication_name: "Springer",
       name: "Data Transfer Methods and Strategies: Unified Replication Model Using Trees",
-      published_date: "March 2024",
+      published_date: "March 2024 · ACR'24",
       link: "https://link.springer.com/chapter/10.1007/978-3-031-56950-0_14",
     },
   ],
@@ -110,7 +112,7 @@ const skills = {
   items: [
     {
       title: "Programming Languages & Cloud: ",
-      list: "Java, C, C++, Python, SQL, JavaScript, TypeScript, Scala, AWS, Azure, Terraform, Azure Machine Learning, Spark, PySpark, Microsoft Fabric, OneLake, Delta Lake, Iceberg, Snowflake, Kafka, Cosmos DB, CI/CD",
+      list: "Java, C, C++, Python, SQL, JavaScript, TypeScript, Scala, AWS, Azure, Terraform, Azure Machine Learning, Apache Spark, PySpark, Microsoft Fabric, OneLake, Delta Lake, Iceberg, Snowflake, Kafka, Cosmos DB, CI/CD",
     },
     {
       title: "Full Stack Development: ",
@@ -273,7 +275,7 @@ const Resume = () => {
                   <h3 className="text-xl leading-tight">{item.name}</h3>
                   <p className="text-white/60">{item.publication_name}</p>
                   <Link href={item.link} className="text-accent underline">
-                    link
+                    Springer chapter
                   </Link>
                 </li>
               ))}
@@ -292,7 +294,7 @@ const Resume = () => {
                   key={index}
                   className="bg-[#232329] py-3 px-5 rounded-xl flex flex-col gap-1"
                 >
-                  <span className="text-white/60">{item.title}</span>
+                  <span className="text-white/80">{item.title}</span>
                   <span className="text-sm leading-relaxed">{item.list}</span>
                 </li>
               ))}
