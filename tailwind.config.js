@@ -7,30 +7,28 @@ module.exports = {
     "./app/**/*.{js,jsx}",
     "./src/**/*.{js,jsx}",
   ],
-  prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "15px",
-    },
-    screens: {
-      sm: "640px", //640
-      md: "780px", //780
-      lg: "850px", //960
-      xl: "960px",
-    },
-    fontFamily: {
-      primary: "var(--font-jetbrainsMono)",
+      padding: "1.25rem",
     },
     extend: {
+      fontFamily: {
+        primary: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
       colors: {
-        primary: "#005582",
+        primary: "#101114",
+        surface: "#17191f",
+        ink: "#f4f2ec",
+        mist: "#c7cbd6",
         accent: {
-          DEFAULT: "#00ff99",
-          hover: "#00e187",
+          DEFAULT: "#d5e2ff",
+          hover: "#eef3ff",
         },
       },
-
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

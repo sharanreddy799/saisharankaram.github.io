@@ -1,31 +1,18 @@
 import Link from "next/link";
-import { Button } from "./ui/button";
-
-//components
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
 const Header = () => {
   return (
-    <header className="py-8 xl:py-12 text-white ">
-      <div className="container mx-auto flex justify-between items-center">
-        {/*logo*/}
-        <Link href="/">
-          <h1 className="text-4xl font-bold">
-            Sharan <span className="text-accent text-2xl">&lt; /.&gt;</span>
-          </h1>
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-primary/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="font-serif text-lg tracking-tight text-ink">
+          Sai Sharan Karam
         </Link>
-
-        {/**Desktop nav  & hire me button*/}
-        <div className="hidden xl:flex items-center gap-8">
+        <div className="hidden md:block">
           <Nav />
-          <Link href="/contact">
-            <Button>Hire me</Button>
-          </Link>
         </div>
-
-        {/**mobile nav */}
-        <div className="xl:hidden">
+        <div className="md:hidden">
           <MobileNav />
         </div>
       </div>

@@ -1,161 +1,64 @@
-"use client";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkedAlt } from "react-icons/fa";
+import ContactForm from "@/components/ContactForm";
+import { profile } from "@/lib/profile";
 
-const info = [
-  { icon: <FaPhoneAlt />, title: "Phone", description: "XXX-372-XX16" },
-  {
-    icon: <FaEnvelope />,
-    title: "Email",
-    description: "saisharank2008@gmail.com",
-  },
-  {
-    icon: <FaMapMarkedAlt />,
-    title: "Address",
-    description: "Seattle, WA · Open to relocating",
-  },
+export const metadata = {
+  title: "Contact · Sai Sharan Karam",
+  description:
+    "Contact Sai Sharan Karam, a software engineer in Seattle, WA, open to relocating across the US.",
+};
+
+const facts = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { label: "Location", value: profile.location },
+  { label: "LinkedIn", value: "linkedin.com/in/saisharankaram", href: profile.linkedin },
+  { label: "GitHub", value: "github.com/sharanreddy799", href: profile.github },
 ];
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    emailAddress: "",
-    phoneNumber: "",
-    service: "",
-    message: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await fetch("/api/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        alert("Email sent successfully!");
-      } else {
-        alert("Failed to send email.");
-      }
-    } catch (error) {
-      console.error(error);
-      alert("Error sending email.");
-    }
-  };
-
   return (
-    // <motion.section
-    //   initial={{ opacity: 0 }}
-    //   animate={{
-    //     opacity: 1,
-    //     transition: { delay: 2.4, duration: 0.4, ease: easeIn },
-    //   }}
-    //   className="py-6"
-    // >
-    <div className="container mx-auto">
-      <div className="flex flex-col xl:flex-row gap-[30px]">
-        {/**Form */}
-        <div className="xl:h-[54%] w-full order-2 xl:order-none">
-          <form
-            className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl"
-            onSubmit={handleSubmit}
-          >
-            <h3 className="text-4xl text-accent">Let's work together</h3>
-            <p className="text-white/80">
-              Feel free to drop in a hello. I will get back to you as soon as I can.
-            </p>
-            {/**input */}
-            <div className="grid grid-col-1 md:grid-cols-2 gap-6">
-              <Input
-                type="text"
-                name="firstName"
-                placeholder="First name"
-                value={formData.firstName}
-                onChange={handleChange}
-                required
-              />
-              <Input
-                type="text"
-                name="lastName"
-                placeholder="Last name"
-                value={formData.lastName}
-                onChange={handleChange}
-                required
-              />
-              <Input
-                type="email"
-                name="emailAddress"
-                placeholder="Email Address"
-                value={formData.emailAddress}
-                onChange={handleChange}
-                required
-              />
-              <Input
-                type="text"
-                name="phoneNumber"
-                placeholder="Phone Number"
-                value={formData.phoneNumber}
-                onChange={handleChange}
-                required
-              />
-            </div>
-            <select
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              required
-              className="flex h-[54px] w-full items-center rounded-md border border-white/100 focus:border-accent font-light bg-white/10 px-4 text-base outline-none"
+    <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+      <header className="max-w-2xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist">
+          Contact
+        </p>
+        <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+          Let&apos;s talk about the role
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-mist">
+          {profile.positioning}. {profile.location}.
+        </p>
+      </header>
+      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <ContactForm />
+        <ul className="grid min-w-0 gap-4">
+          {facts.map((fact) => (
+            <li
+              key={fact.label}
+              className="min-w-0 rounded-2xl border border-white/10 bg-surface px-4 py-4"
             >
-              <option value="">Select a service</option>
-              <option value="full">Full-Time</option>
-              <option value="part">Part-Time</option>
-              <option value="temp">Contract</option>
-              <option value="others">Others</option>
-            </select>
-            {/**text area*/}
-            <Textarea
-              className="h-[200px]"
-              name="message"
-              placeholder="Type your message here."
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-            <Button type="submit">Send Message</Button>
-          </form>
-        </div>
-        {/**info */}
-        <div className="flex-1 flex items-center xl:justify-end order-1 xl:order-none mb-8 xl:mb-0">
-          <ul className="flex flex-col gap-10">
-            {info.map((item, index) => {
-              return (
-                <li key={index} className="flex items-center gap-6">
-                  <div className="w-[53px] h-[52px] xl:w-[72px] xl:h-[72px] bg-[#27272c] text-accent rounded-md flex items-center justify-center">
-                    <div className="text-[28px]">{item.icon}</div>
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-white/80">{item.title}</p>
-                    <h3 className="text-xl">{item.description}</h3>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist">
+                {fact.label}
+              </p>
+              {fact.href ? (
+                <a
+                  href={fact.href}
+                  className="mt-2 block break-all text-sm font-medium text-ink underline decoration-white/20 underline-offset-4"
+                  {...(fact.href.startsWith("http")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                >
+                  {fact.value}
+                </a>
+              ) : (
+                <p className="mt-2 text-sm font-medium leading-snug text-ink">
+                  {fact.value}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-    //  </motion.section>
+    </section>
   );
 };
 

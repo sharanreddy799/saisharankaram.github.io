@@ -1,27 +1,31 @@
-import Link from "next/link";
-
-import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { profile } from "@/lib/profile";
 
 const socials = [
-  { icon: <FaGithub />, path: "https://github.com/sharanreddy799" },
-  { icon: <FaLinkedinIn />, path: "https://www.linkedin.com/in/saisharankaram" },
-  {
-    icon: <FaInstagram />,
-    path: "https://www.instagram.com/sharan_reddy.k?igsh=MXZ5dmxwNHl4d2Fnbg%3D%3D&utm_source=qr",
-  },
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "Email", href: `mailto:${profile.email}` },
 ];
 
-const Socials = ({ containerStyles, iconStyles }) => {
+const Socials = ({ className = "" }) => {
   return (
-    <div className={containerStyles}>
-      {socials.map((item, index) => {
+    <ul className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${className}`}>
+      {socials.map((item) => {
+        const external = item.href.startsWith("http");
         return (
-          <Link key={index} href={item.path} className={iconStyles}>
-            {item.icon}
-          </Link>
+          <li key={item.label}>
+            <a
+              href={item.href}
+              className="text-sm font-medium text-ink underline decoration-white/20 underline-offset-4 hover:decoration-accent"
+              {...(external
+                ? { target: "_blank", rel: "noreferrer" }
+                : {})}
+            >
+              {item.label}
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 };
 

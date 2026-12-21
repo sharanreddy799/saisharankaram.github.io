@@ -4,35 +4,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
+  { name: "Home", path: "/" },
+  { name: "Resume", path: "/resume" },
+  { name: "Projects", path: "/projects" },
+  { name: "Contact", path: "/contact" },
 ];
+
 const Nav = () => {
   const pathname = usePathname();
   return (
-    <nav className="flex gap-8">
-      {links.map((link, index) => {
+    <nav className="flex items-center gap-6">
+      {links.map((link) => {
+        const active = link.path === pathname;
         return (
           <Link
             href={link.path}
-            key={index}
-            className={`${
-              link.path === pathname && "text-accent border-b-2 border-accent"
-            } capitalize font-medium hover:text-accent transition-all`}
+            key={link.path}
+            className={`text-sm font-medium ${
+              active
+                ? "text-accent underline decoration-accent underline-offset-8"
+                : "text-mist hover:text-ink"
+            }`}
+            aria-current={active ? "page" : undefined}
           >
             {link.name}
           </Link>

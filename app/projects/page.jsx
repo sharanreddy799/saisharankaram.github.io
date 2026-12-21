@@ -1,173 +1,104 @@
-"use client";
-import { motion } from "framer-motion";
-import React, { useState } from "react";
-import { TabsContent, Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Link from "next/link";
-import {
-  FaPython,
-  FaReact,
-  FaJava,
-  FaDatabase,
-  FaNetworkWired,
-  FaRoute,
-  FaProjectDiagram,
-  FaGithub,
-} from "react-icons/fa";
-import {
-  SiJupyter,
-  SiFlask,
-  SiSpringboot,
-  SiSpringsecurity,
-  SiTailwindcss,
-  SiNextdotjs,
-  SiVercel,
-  SiOpencv,
-  SiTensorflow,
-  SiScikitlearn,
-  SiKaggle,
-  SiHtml5,
-  SiCss3,
-  SiAxios,
-  SiHibernate,
-  SiPostcss,
-} from "react-icons/si";
+import JobBotsArchitecture from "@/components/JobBotsArchitecture";
+import { projects } from "@/lib/profile";
 
-const projects = [
-  {
-    nums: "01",
-    category: "Gen AI",
-    title: "JobBots — Multi-Agent Orchestration",
-    link: "https://github.com/sharanreddy799/JobBots",
-    description:
-      "A microservice-style multi-agent system. JobOps, a SAGA-pattern coordinator, orchestrates long-lived agents including EarlySignal, CareersMapper, AlertSubscriber, and ApplyEngine. Declarative YAML configs, locked operational rules, and schedules (shared_config.yaml, LOCKED_RULES.yaml, config/SCHEDULES.yaml, and per-bot specs under bots/) keep the Git repository as the source of truth. The agents are model-agnostic across Grok, Claude, Codex, and Gemini via AGENT_GUIDE.md, with MCP connectors for Gmail, Notion, GitHub, and Google Calendar, shared-state deduplication, and latency-first polling pipelines.",
-    stack: ["GitHub", "Orchestration", "Agents"],
-  },
-  {
-    nums: "02",
-    categoty: "AI",
-    title: "CelebLikeMe",
-    link: "https://github.com/sharanreddy799/CelebLikeMe",
-    description:
-      "Celebrity LikeMe is a web application that utilizes machine learning models to detect skin tone, recognize faces, and predict the closest celebrity match based on facial features.",
-    stack: [
-      "python",
-      "jupyter",
-      "flask",
-      "CNN",
-      "Open-cv",
-      "tensorflow",
-      "Scikit-learn",
-      "Model Training",
-      "kaggle",
-    ],
-  },
-  {
-    nums: "03",
-    category: "Web Application",
-    title: "Learning Management System (LMS)",
-    link: "https://github.com/sharanreddy799/Online-Learning-Management",
-    description:
-      "An online platform for managing courses, user registration, and authentication, facilitating a comprehensive learning experience.",
-    stack: [
-      "React",
-      "React Router",
-      "Axios",
-      "Java",
-      "HTML",
-      "CSS",
-      "Spring Boot",
-      "Spring Security",
-      "Spring Data JPA",
-      "Hibernate",
-    ],
-  },
-  {
-    nums: "04",
-    category: "Personal Portfolio",
-    title: "Sharan.io",
-    link: "https://github.com/sharanreddy799/saisharankaram.github.io",
-    description:
-      "A personal portfolio page, built from scratch using NextJs & TailwindCss hosted on Vercel. It was my first front end project in my learning curve of React & JavaScript",
-    stack: ["React", "NextJs", "HTML", "TailwindCss", "vercel"],
-  },
-];
-const techIcons = {
-  python: <FaPython title="Python" />,
-  jupyter: <SiJupyter title="jupyter" />,
-  flask: <SiFlask title="flask" />,
-  React: <FaReact title="React" />,
-  Java: <FaJava title="Java" />,
-  "Spring Boot": <SiSpringboot title="Spring Boot" />,
-  "Spring Security": <SiSpringsecurity title="Spring Security" />,
-  NextJs: <SiNextdotjs title="NextJs" />,
-  TailwindCss: <SiTailwindcss title="TailwindCss" />,
-  vercel: <SiVercel title="vercel" />,
-  "Open-cv": <SiOpencv title="Open-cv" />,
-  tensorflow: <SiTensorflow title="tensorflow" />,
-  "Scikit-learn": <SiScikitlearn title="Scikit-learn" />,
-  kaggle: <SiKaggle title="kaggle" />,
-  HTML: <SiHtml5 title="HTML" />,
-  CSS: <SiCss3 title="CSS" />,
-  Axios: <SiAxios title="Axios" />,
-  CNN: <FaProjectDiagram title="CNN" />, // Suitable icon for neural networks
-  "Model Training": <FaDatabase title="Model Training" />, // Suitable icon for model training
-  "React Router": <FaRoute title="React Router" />, // Suitable icon for React Router
-  "Spring Data JPA": <FaDatabase title="Spring Data JPA" />, // Suitable icon for Spring Data JPA
-  Hibernate: <SiHibernate title="Hibernate" />, // Suitable icon for Hibernate
-  GitHub: <FaGithub title="GitHub" />,
-  Orchestration: <FaProjectDiagram title="SAGA orchestration" />,
-  Agents: <FaNetworkWired title="Multi-agent system" />,
+export const metadata = {
+  title: "Projects · Sai Sharan Karam",
+  description:
+    "JobBots multi-agent orchestration, Springer ACR'24 research, CelebLikeMe, and a learning management system.",
 };
-const Projects = () => {
-  return (
-    // <motion.div
-    //   initial={{ opacity: 0 }}
-    //   animate={{
-    //     opacity: 1,
-    //     transition: { delay: 1.4, duration: 0.4, ease: "easeIn" },
-    //   }}
-    //   className="xl:mt-[5%] flex flex-col items-center  justify-center py-12 xl:py-0 mx-auto"
-    // >
-    <div className="container mx-auto">
-      <Tabs defaultValue="01" className="flex flex-col xl:flex-row gap-[60px]">
-        <TabsList className="flex flex-col w-full max-w-[300px] mx-auto xl:mx-0 gap-6">
-          <TabsTrigger value="01">JobBots</TabsTrigger>
-          <TabsTrigger value="02">CelebLikeMe</TabsTrigger>
-          <TabsTrigger value="03">Online Learning Management</TabsTrigger>
-          <TabsTrigger value="04">Personal Portfolio</TabsTrigger>
-        </TabsList>
-        {projects.map((project) => (
-          <TabsContent
-            key={project.nums}
-            value={project.nums}
-            className="w-full"
-          >
-            <div className="flex flex-col text-center xl:text-left xl:w-[35rem] bg-[#232329] h-full  py-6 px-8 rounded-xl justify-center items-center xl:items-start gap-8  cursor-pointer">
-              <h3 className="text-4xl font-bold">{project.title}</h3>
-              <p className="max-w-[600px] text-white/80 mx-auto xl:mx-0">
-                {project.description}
-              </p>
-              <Link href={project.link} className="text-accent underline">
-                View project
-              </Link>
 
-              <ul className=" grid grid-cols-5 gap-[25px] pb-100px  xl:flex flex-row">
-                {project.stack.map((tech, index) => {
-                  return (
-                    <li className="" key={index}>
-                      <div className="text-[28px] text-accent">
-                        {techIcons[tech] || tech}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </TabsContent>
+const ProjectLink = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className="mt-5 inline-flex text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+  >
+    {children}
+  </a>
+);
+
+const Projects = () => {
+  const [flagship, ...rest] = projects;
+
+  return (
+    <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+      <header className="max-w-2xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist">
+          Projects
+        </p>
+        <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+          Architecture and research
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-mist">
+          A multi-agent system, a published replication model, and two earlier
+          product builds.
+        </p>
+      </header>
+
+      <article className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-surface transition duration-200 hover:border-accent/40">
+        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-center">
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              {flagship.num} · {flagship.kicker}
+            </p>
+            <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              {flagship.title}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink">
+              {flagship.description}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {flagship.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-white/10 px-3 py-1 text-xs text-mist"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <ProjectLink href={flagship.href}>{flagship.linkLabel}</ProjectLink>
+            <p className="mt-2 break-all font-mono text-[11px] text-mist">
+              {flagship.href.replace("https://", "")}
+            </p>
+          </div>
+          <div className="-mx-2 min-w-0 rounded-xl bg-primary p-2 sm:mx-0 sm:p-4">
+            <JobBotsArchitecture />
+          </div>
+        </div>
+      </article>
+
+      <ol className="mt-4 grid gap-4 lg:grid-cols-3">
+        {rest.map((project) => (
+          <li
+            key={project.num}
+            className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              {project.num} · {project.kicker}
+            </p>
+            <h2 className="mt-3 font-serif text-2xl leading-tight text-ink">
+              {project.title}
+            </h2>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-mist">
+              {project.description}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-mist"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <ProjectLink href={project.href}>{project.linkLabel}</ProjectLink>
+          </li>
         ))}
-      </Tabs>
-    </div>
-    // </motion.div>
+      </ol>
+    </section>
   );
 };
 
