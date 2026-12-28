@@ -1,39 +1,32 @@
 import Link from "next/link";
-import DecisionNotes from "@/components/DecisionNotes";
 import Portrait from "@/components/Portrait";
-import { profile } from "@/lib/profile";
+import SystemsExplorer from "@/components/SystemsExplorer";
+import { experience, profile } from "@/lib/profile";
 
-const linkClass =
-  "inline-flex min-h-11 items-center text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-accent";
+const actionClass =
+  "inline-flex h-10 items-center rounded-md border border-white/[0.08] px-3 text-sm font-medium text-ink transition-colors hover:border-white/20 hover:bg-surface";
 
 const Home = () => {
+  const roles = experience.filter((role) => role.company !== "Wedigma");
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12">
-      <section className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+    <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+      <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-            Software engineer
-          </p>
-          <h1 className="mt-4 max-w-3xl text-balance font-serif text-[2.7rem] leading-[0.92] tracking-[-0.03em] text-ink sm:text-6xl">
+          <p className="text-sm font-medium text-accent">{profile.positioning}</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>
-          <p className="mt-5 max-w-2xl text-balance font-serif text-xl italic leading-snug text-ink sm:text-2xl">
-            {profile.positioning}
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
+            {profile.bio}
           </p>
           <p className="mt-4 font-mono text-sm text-mist">{profile.location}</p>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            <a
-              href={profile.resumes[0].href}
-              download={profile.resumes[0].file}
-              className={linkClass}
-            >
-              Download Resume
-            </a>
+          <div className="mt-6 flex flex-wrap gap-2">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className={linkClass}
+              className={actionClass}
             >
               GitHub
             </a>
@@ -41,55 +34,82 @@ const Home = () => {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className={linkClass}
+              className={actionClass}
             >
               LinkedIn
             </a>
-            <Link href="/contact" className={linkClass}>
-              Contact
-            </Link>
+            <a href={`mailto:${profile.email}`} className={actionClass}>
+              Email
+            </a>
+            <a
+              href={profile.resumes[0].href}
+              download={profile.resumes[0].file}
+              className="inline-flex h-10 items-center rounded-md bg-ink px-3 text-sm font-medium text-primary hover:bg-white"
+            >
+              Resume
+            </a>
           </div>
         </div>
         <Portrait />
       </section>
 
-      <section className="mt-12 border-y border-ink/15 py-5" aria-label="Selected proof">
-        <ul className="grid gap-4 sm:grid-cols-3">
-          <li className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Auger
-            </p>
-            <p className="mt-1 text-sm leading-snug text-ink">
-              0-to-1 ML platform and data pipelines, from scratch to production.
-            </p>
-          </li>
-          <li className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Infor
-            </p>
-            <p className="mt-1 text-sm leading-snug text-ink">
-              +25% uptime, +30% throughput, −20% response time.
-            </p>
-          </li>
-          <li className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Springer ACR&apos;24
-            </p>
-            <p className="mt-1 text-sm leading-snug text-ink">
-              <a
-                href="https://link.springer.com/chapter/10.1007/978-3-031-56950-0_14"
-                target="_blank"
-                rel="noreferrer"
-                className="underline decoration-ink/30 underline-offset-4 hover:decoration-accent"
-              >
-                Unified Replication Model Using Trees
-              </a>
-            </p>
-          </li>
-        </ul>
+      <SystemsExplorer />
+
+      <section className="mt-16 border-t border-white/[0.08] pt-10" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" className="text-2xl font-semibold tracking-tight">
+          Experience
+        </h2>
+        <ol className="mt-6">
+          {roles.map((role) => (
+            <li
+              key={role.company}
+              className="grid gap-2 border-t border-white/[0.08] py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"
+            >
+              <p className="font-mono text-xs text-mist">{role.duration}</p>
+              <div className="min-w-0">
+                <p className="font-medium text-ink">
+                  {role.position}
+                  <span className="text-mist"> · {role.company}</span>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-mist">
+                  {role.points[0]}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link
+          href="/resume"
+          className="mt-2 inline-flex text-sm font-medium text-accent hover:text-accent-hover"
+        >
+          Full resume
+        </Link>
       </section>
 
-      <DecisionNotes />
+      <section className="mt-16 border-t border-white/[0.08] pt-10" aria-labelledby="stack-heading">
+        <h2 id="stack-heading" className="text-2xl font-semibold tracking-tight">
+          Stack and principles
+        </h2>
+        <div className="mt-6 grid gap-8 sm:grid-cols-2">
+          <div>
+            <p className="font-mono text-xs text-mist">Stack</p>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink">
+              <li>Python, Java, Apache Spark, Spring Boot</li>
+              <li>Microsoft Fabric, Azure, MLflow</li>
+              <li>RabbitMQ, Google Pub/Sub, Amazon SQS (Infor)</li>
+              <li>YAML, MCP, GitHub</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-mono text-xs text-mist">Principles</p>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink">
+              <li>Keep the model loop separate from the data loop, then connect them.</li>
+              <li>Put the sequence in a coordinator, not in chatter between agents.</li>
+              <li>Write the service contract before parallel work starts.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

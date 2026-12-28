@@ -4,7 +4,7 @@ import { profile } from "@/lib/profile";
 export const metadata = {
   title: "Contact · Sai Sharan Karam",
   description:
-    "Contact Sai Sharan Karam, a software engineer in Seattle, WA, open to relocating across the US.",
+    "Contact Sai Sharan Karam, a systems and AI engineer in Seattle, WA, open to relocating across the US.",
 };
 
 const facts = [
@@ -20,30 +20,25 @@ const facts = [
 
 const Contact = () => {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+    <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8">
       <header className="max-w-2xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           Contact
-        </p>
-        <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
-          Write if the work fits
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-mist">
+        <p className="mt-3 text-sm leading-relaxed text-mist">
           {profile.positioning}. {profile.location}.
         </p>
       </header>
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <ContactForm />
-        <ul className="min-w-0 border-t border-ink/15">
+        <ul className="min-w-0">
           {facts.map((fact) => (
-            <li key={fact.label} className="border-b border-ink/15 py-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
-                {fact.label}
-              </p>
+            <li key={fact.label} className="border-t border-white/[0.08] py-4">
+              <p className="font-mono text-xs text-mist">{fact.label}</p>
               {fact.href ? (
                 <a
                   href={fact.href}
-                  className="mt-1 block break-all text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4"
+                  className="mt-1 block break-all text-sm text-ink hover:text-accent"
                   {...(fact.href.startsWith("http")
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
@@ -51,9 +46,7 @@ const Contact = () => {
                   {fact.value}
                 </a>
               ) : (
-                <p className="mt-1 text-sm font-medium leading-snug text-ink">
-                  {fact.value}
-                </p>
+                <p className="mt-1 text-sm leading-snug text-ink">{fact.value}</p>
               )}
             </li>
           ))}

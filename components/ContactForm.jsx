@@ -47,11 +47,11 @@ const ContactForm = () => {
 
   return (
     <form
-      className="flex min-w-0 flex-col gap-5 border-t border-ink/15 pt-6"
+      className="flex min-w-0 flex-col gap-5"
       onSubmit={handleSubmit}
     >
       <div>
-        <h2 className="font-serif text-3xl text-ink">Send a note</h2>
+        <h2 className="text-xl font-semibold text-ink">Send a note</h2>
         <p className="mt-2 text-sm leading-relaxed text-mist">
           Hiring managers and founders can reach me here. I reply directly.
         </p>
@@ -113,7 +113,7 @@ const ContactForm = () => {
           value={formData.service}
           onChange={handleChange}
           required
-          className="mt-2 flex h-12 w-full min-w-0 items-center rounded-sm border border-ink/30 bg-primary px-4 text-base text-ink outline-none focus:border-ink"
+          className="mt-2 flex h-11 w-full min-w-0 items-center rounded-md border border-white/[0.08] bg-surface px-3 text-base text-ink outline-none focus:border-accent"
         >
           <option value="">Select one</option>
           <option value="full">Full-time</option>
