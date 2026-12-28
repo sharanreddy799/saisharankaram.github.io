@@ -1,6 +1,6 @@
-// app/api/send-email/route.js
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { profile } from "@/lib/profile";
 
 export async function POST(request) {
   const { firstName, lastName, emailAddress, phoneNumber, service, message } =
@@ -18,8 +18,8 @@ export async function POST(request) {
 
   try {
     await transporter.sendMail({
-      from: `"Your Name" <${process.env.EMAIL_USER}>`,
-      to: "saisharank2008@gmail.com",
+      from: `"Sai Sharan Karam" <${process.env.EMAIL_USER}>`,
+      to: profile.email,
       subject: "New Contact Form Message from portfolio",
       text: `Name: ${firstName} ${lastName}\nEmail: ${emailAddress}\nPhone: ${phoneNumber}\nService: ${service}\nMessage: ${message}`,
       html: `<p>Name: ${firstName} ${lastName}</p><p>Email: ${emailAddress}</p><p>Phone: ${phoneNumber}</p><p>Service: ${service}</p><p>Message: ${message}</p>`,

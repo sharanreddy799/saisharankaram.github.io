@@ -7,43 +7,28 @@ module.exports = {
     "./app/**/*.{js,jsx}",
     "./src/**/*.{js,jsx}",
   ],
-  prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "15px",
-    },
-    screens: {
-      sm: "640px", //640
-      md: "780px", //780
-      lg: "850px", //960
-      xl: "960px",
-    },
-    fontFamily: {
-      primary: "var(--font-jetbrainsMono)",
+      padding: "1.25rem",
     },
     extend: {
+      fontFamily: {
+        primary: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
       colors: {
-        primary: "#005582",
+        primary: "#09090B",
+        surface: "#121216",
+        ink: "#F4F4F5",
+        mist: "#A1A1AA",
+        line: "rgba(255,255,255,0.08)",
         accent: {
-          DEFAULT: "#00ff99",
-          hover: "#00e187",
+          DEFAULT: "#818CF8",
+          hover: "#A5B4FC",
         },
-      },
-
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        live: "#22C55E",
       },
     },
   },
