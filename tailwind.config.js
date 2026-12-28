@@ -20,13 +20,13 @@ module.exports = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        primary: "#101114",
-        surface: "#17191f",
-        ink: "#f4f2ec",
-        mist: "#c7cbd6",
+        primary: "#f3efe6",
+        surface: "#e7e1d4",
+        ink: "#1a1714",
+        mist: "#3f3b36",
         accent: {
-          DEFAULT: "#d5e2ff",
-          hover: "#eef3ff",
+          DEFAULT: "#7a2e12",
+          hover: "#5c220d",
         },
       },
       keyframes: {
