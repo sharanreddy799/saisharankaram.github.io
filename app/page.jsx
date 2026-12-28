@@ -94,8 +94,9 @@ const Home = () => {
           <div>
             <p className="font-mono text-xs text-mist">Stack</p>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink">
-              <li>Python, Java, Apache Spark, Spring Boot</li>
-              <li>Microsoft Fabric, Azure, MLflow</li>
+              <li>ML platform: Azure ML, MLflow, Terraform, CDKTF, Azure Container Registry</li>
+              <li>RISK platform: PySpark, Fabric, data ingestion, third-party connectors</li>
+              <li>Data platform: Java, APIs, microservices, Docker</li>
               <li>RabbitMQ, Google Pub/Sub, Amazon SQS (Infor)</li>
               <li>YAML, MCP, GitHub</li>
             </ul>
