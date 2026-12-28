@@ -27,7 +27,7 @@ const MobileNav = () => {
       <SheetTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-ink"
+          className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 text-ink"
           aria-label="Open menu"
         >
           <span className="flex flex-col gap-1.5" aria-hidden="true">
@@ -37,7 +37,7 @@ const MobileNav = () => {
           </span>
         </button>
       </SheetTrigger>
-      <SheetContent className="w-full max-w-xs border-l border-white/10 bg-primary text-ink">
+      <SheetContent className="w-full max-w-xs border-l border-ink/15 bg-primary text-ink">
         <SheetTitle className="sr-only">Site menu</SheetTitle>
         <SheetDescription className="sr-only">
           Pages on this portfolio.

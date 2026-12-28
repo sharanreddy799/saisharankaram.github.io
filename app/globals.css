@@ -5,25 +5,38 @@
 @layer base {
   html {
     @apply bg-primary;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     @apply bg-primary font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
-    background-image:
-      radial-gradient(42rem 24rem at 0% -10%, rgba(213, 226, 255, 0.16), transparent 60%),
-      radial-gradient(36rem 22rem at 100% 0%, rgba(92, 128, 196, 0.14), transparent 55%),
-      radial-gradient(28rem 18rem at 70% 100%, rgba(213, 226, 255, 0.06), transparent 50%);
   }
 
   ::selection {
-    background: #d5e2ff;
-    color: #101114;
+    background: #1a1714;
+    color: #f3efe6;
   }
 
   :focus-visible {
-    outline: 2px solid #d5e2ff;
+    outline: 2px solid #7a2e12;
     outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 640ms ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

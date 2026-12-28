@@ -15,7 +15,7 @@ const Socials = ({ className = "" }) => {
           <li key={item.label}>
             <a
               href={item.href}
-              className="text-sm font-medium text-ink underline decoration-white/20 underline-offset-4 hover:decoration-accent"
+              className="text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-accent"
               {...(external
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}

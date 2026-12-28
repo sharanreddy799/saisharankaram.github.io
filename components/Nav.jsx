@@ -22,7 +22,7 @@ const Nav = () => {
             key={link.path}
             className={`text-sm font-medium ${
               active
-                ? "text-accent underline decoration-accent underline-offset-8"
+                ? "text-ink underline decoration-accent underline-offset-8"
                 : "text-mist hover:text-ink"
             }`}
             aria-current={active ? "page" : undefined}

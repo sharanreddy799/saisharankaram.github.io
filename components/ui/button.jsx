@@ -5,14 +5,14 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-full text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex items-center justify-center rounded-sm text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        default: "bg-accent text-primary hover:bg-accent-hover",
-        primary: "bg-accent text-primary hover:bg-accent-hover",
+        default: "bg-ink text-primary hover:bg-ink/90",
+        primary: "bg-ink text-primary hover:bg-ink/90",
         outline:
-          "border border-white/20 bg-transparent text-ink hover:border-white/50",
+          "border border-ink/30 bg-transparent text-ink hover:border-ink",
       },
       size: {
         default: "h-11 px-5",
